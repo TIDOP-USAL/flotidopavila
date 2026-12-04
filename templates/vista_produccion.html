@@ -2,50 +2,52 @@
 
 {% block content %}
 
-<script src="https://cdn.canvasjs.com/canvasjs.stock.min.js"></script>
-<div class="container">
-    <header>
-		<div class="logos">
-			<img src="/static/img/logo1.png" width="150" height = "76"/>
-			<img src="/static/img/proyecto.png" width="300" height = "80"/>
-			<img src="/static/img/tidopLogo.png" width="150" height = "62"/>
-		</div>
-		<nav id="main-menu">
-			<ul>
+    <script src="https://cdn.canvasjs.com/canvasjs.stock.min.js"></script>
+    <div class="container">
+        <header>
+            <div class="logos">
+                <img src="/static/img/logo1.png" width="150" height = "76"/>
+                <img src="/static/img/proyecto.png" width="300" height = "80"/>
+                <img src="/static/img/tidopLogo.png" width="150" height = "62"/>
+            </div>
+            <nav id="main-menu">
+                <ul>
 
 
-			</ul>
-		</nav>
-    </header>
-</div>
-<div class="datos_produccion"></div>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="datos_produccion"></div>
 
-<div class ="filaResultados">
-  <div class="resultadosIzq van">
-    <h2>Valor Actual Neto (€)</h2>
-  </div>
-  <div class="resultadosDer ingresos">
-    <h2>Ingresos</h2>
-  </div>
-</div>
+    <div class ="filaResultados">
+      <div class="resultadosIzq van">
+        <h2>Valor Actual Neto (€)</h2>
+      </div>
 
-<div class ="filaResultados">
-  <div class="resultadosIzq iv">
-    <h2>IV</h2>
-  </div>
-  <div class="resultadosDer pv">
-    <h2>PV</h2>
-  </div>
-</div>
+    </div>
 
-<div class ="filaResultados">
-  <div class="resultadosIzq energia">
-    <h2>Energia</h2>
-  </div>
-</div>
-<!--
-TODO: Cambiar ref o refrigerado pro flotante y añadir fechas en los graficos, cortar grafico pv los valores negativo
--->
+    <div class ="filaResultados">
+      <div class="resultadosIzq iv">
+        <h2>IV</h2>
+      </div>
+      <div class="resultadosDer pv">
+        <h2>PV</h2>
+      </div>
+    </div>
+
+    <div class ="filaResultados">
+      <div class="resultadosIzq energia">
+        <h2>Energia</h2>
+      </div>
+    </div>
+
+    <div class="datos_demanda"></div>
+    <div class ="filaResultados">
+      <div class="resultadosIzq energia_demanda">
+        <h2>Energia Mensual</h2>
+      </div>
+    </div>
 <script>
 
     const params = new URLSearchParams(window.location.search);
@@ -54,31 +56,39 @@ TODO: Cambiar ref o refrigerado pro flotante y añadir fechas en los graficos, c
     fetch(`/api/produccion/${id}`)
     .then(res => res.json())
     .then(data => {
-        console.log(data);
-        resultado = data["datos"];
 
+        resultado = data["datos"]["produccion"];
+        demanda = data["datos"]["demanda"];
+        console.log(resultado);
+        console.log(demanda);
         let texto = "<h2>Solar Flotante</h2><span></span><h2>Solar en Tierra</h2><span></span>";
         texto +=    "<span>Factor Capacidad (CF) Flotante[%]:</span><span>"+resultado["CFRef[%]"]+" </span>";
         texto += "<span>Factor Capacidad (CF) [%]:</span><span>"+resultado["CF[%]"]+"</span>";
         texto += "<span>LCOE Flotante[€/MWh]:</span><span>"+resultado["LCOERef[€/MWh]"]+"</span>";
         texto += "<span>LCOE[€/MWh]:</span><span>"+resultado["LCOE[€/MWh]"]+"</span>";
-        texto += "<span>Aumento Ingreso Anual Flotante[%]:</span><span>"+resultado["aumentoIngresoAnualRefrigerar[%]"]+"</span><span></span><span></span>";
 
-        texto += "<span>Emisiones Evitadas Anual Flotante[MtCO2]:</span><span>"+resultado["emisionesEvitadasAnualRef[MtCO2]"]+"</span>";
-        texto += "<span>Emisiones Evitadas Anual[MtCO2]:</span><span>"+resultado["emisionesEvitadasAnual[MtCO2]"]+"</span>";
-        texto += "<span>Emisiones Evitadas Vida Util Flotante[MtCO2]:</span><span>"+resultado["emisionesEvitadasVidaUtilRef[MtCO2]"]+"</span>";
-        texto += "<span>Emisiones Evitadas Vida Util[MtCO2]:</span><span>"+resultado["emisionesEvitadasVidaUtil[MtCO2]"]+"</span>";
-        texto += "<span>Ingreso Anual Flotante[M€/año]:</span><span>"+resultado["ingresoAnualRefrigerado[M€/año]"]+"</span>";
-        texto += "<span>Ingreso Anual [M€/año]:</span><span>"+resultado["ingresoAnual[M€/año]"]+"</span>";
-        texto += "<span>Inversion Total[M€]:</span><span>"+Number(resultado["inversionTotal[M€]"]).toFixed(0)+"</span><span></span><span></span>";
+        texto += "<span>Emisiones Evitadas Anual Flotante[tCO2]:</span><span>"+Number(resultado["emisionesEvitadasAnualRef[MtCO2]"]*10**6).toFixed(4)+"</span>";
+        texto += "<span>Emisiones Evitadas Anual[tCO2]:</span><span>"+Number(resultado["emisionesEvitadasAnual[MtCO2]"]*10**6).toFixed(4)+"</span>";
+        texto += "<span>Emisiones Evitadas Vida Util Flotante[tCO2]:</span><span>"+Number(resultado["emisionesEvitadasVidaUtilRef[MtCO2]"]*10**6).toFixed(4)+"</span>";
+        texto += "<span>Emisiones Evitadas Vida Util[tCO2]:</span><span>"+Number(resultado["emisionesEvitadasVidaUtil[MtCO2]"]*10**6).toFixed(4)+"</span>";
+        texto += "<span>Inversion Total[€]:</span><span>"+Number(resultado["inversionTotal[M€]"]).toFixed(0)+"</span><span></span><span></span>";
         texto += "<span><b>Fecha Incio Estudio:</b></span><span>"+resultado["fechaInicio"]+"</span>";
         texto += "<span><b>Fecha Fin Estudio:</b></span><span>"+resultado["fechaFin"]+"</span>";
         $(".datos_produccion").html(texto);
+        texto = "<h2>Datos demanda</h2><span></span>";
+        texto += "<span>Número de plantaciones:</span><span>"+demanda["numero_plantaciones"]+" </span>";
+        texto += "<span>Superficie total (m<sup>2</sup>):</span><span>"+demanda["superficie_total"]+" </span>";
+        texto += "<span>Demanda eléctrica anual [kWh]:</span><span>"+Number(demanda["energia_anual"]).toFixed(2)+" </span>";
+        texto += "<span>Demanda eléctrica anual [MWh]:</span><span>"+Number(demanda["energia_anual"]/1000).toFixed(2)+" </span>";
+        texto += "<span>Volumen neto anual [m3]:</span><span>"+Number(demanda["volumen_neto_anual"]).toFixed(2)+" </span>";
+        texto += "<span>Volumen bruto anual [m3]:</span><span>"+Number(demanda["volumen_bruto_anual"]).toFixed(2)+" </span>";
+        $(".datos_demanda").html(texto);
         van(resultado);
-        ingresos(resultado);
         iv(resultado);
         pv(resultado);
         energia(resultado);
+        energia_demanda(demanda);
+
      });
 	function van(resultado) {
 		$(".van").append(
@@ -86,13 +96,7 @@ TODO: Cambiar ref o refrigerado pro flotante y añadir fechas en los graficos, c
 		datosGrafico = resultado["VAN"];
 		mostrarGraficoBarras(datosGrafico, "Valor Actual Neto(€)", "chartVan");
 	}
-	function ingresos(resultado) {
-		$(".ingresos").append(
-				"    <div id=\"chartIngresos\" style=\"height: 450px; width: 100%;\"></div>");
-		datosGrafico1 = resultado["ingreso0"];
-		datosGrafico2 = resultado["ingresoFlotante"];
-		mostrarGrafico(datosGrafico1, datosGrafico2, "Ingresos","Ingresos Flotante", "chartIngresos");
-	}
+
 	function iv(resultado) {
 		$(".iv").append(
 				"    <div id=\"chartIV\" style=\"height: 450px; width: 100%;\"></div>");
@@ -116,10 +120,16 @@ TODO: Cambiar ref o refrigerado pro flotante y añadir fechas en los graficos, c
 		datosGrafico2 = resultado["energiaAnualRef"];
 		mostrarGrafico(datosGrafico1, datosGrafico2, "Energia Anual","Energia Anual Flotante", "chartEnergia");
 	}
+
+    function energia_demanda(resultado) {
+		$(".energia_demanda").append(
+				"    <div id=\"chart_energia_demanda\" style=\"height: 450px; width: 100%;\"></div>");
+		datosGrafico1 = resultado["energia_mensual"];
+		mostrarGraficoBarras(datosGrafico1, "Energia Mensual", "chart_energia_demanda");
+	}
 	function mostrarGrafico(datosGrafico1, datosGrafico2, titulo1, titulo2, idContenedor) {
 
         let data = [];
-
         let dataPoints = [];
         for (let i = 0; i < datosGrafico1.length; i++) {
             const value = datosGrafico1[i];

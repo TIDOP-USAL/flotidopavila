@@ -393,7 +393,7 @@ header, .container{
 .info-embalse .cotenedorCalcularPaneles{
     display:none;
 }
-.datos_produccion{
+.datos_produccion, .datos_demanda{
     display: grid;
     grid-template-columns: 2fr 1fr 2fr 1fr;
     width:60%;

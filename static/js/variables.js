@@ -29,3 +29,5 @@ let datosPaneles, nombreCompaniaPanel;
 let calendarTime;
 
 let radioRegadio = 5;
+let featuresRegadiosDentroRadio = [];
+let idRegadio, idEmbalse;

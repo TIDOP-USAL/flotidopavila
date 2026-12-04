@@ -24,7 +24,7 @@ import plugins.plugins.KeyPerformanceIndicators as kpi
 #import plugins.OptimizadorGA as ga
 
 
-def makeCalcs(data,ModeloSolar,BotonCalculo, tafEnergy):
+def makeCalcs(data, ModeloSolar, BotonCalculo, tafEnergy):
     
     country_code='ES' #Variable global por defecto
    
@@ -63,9 +63,6 @@ def makeCalcs(data,ModeloSolar,BotonCalculo, tafEnergy):
 #   Si  quiere que se le calcule numPaneles debería ser -1
     if NumPaneles==-1:
          NumPaneles = NumMaxPaneles(Latitud, Inclinacion, LongitudPanel, AnchoPanel, SupFVMax)
-
-
-        
     else:
         NumPanelesMax = NumMaxPaneles(Latitud, Inclinacion, LongitudPanel, AnchoPanel, SupFVMax)
         if NumPaneles<=NumPanelesMax:
@@ -87,10 +84,6 @@ def makeCalcs(data,ModeloSolar,BotonCalculo, tafEnergy):
 
     BIPV= (data['panel']['BIPV'])
     Irradiancia=Inclinationcorrection(datosolar, Inclinacion, Orientacion, Latitud, Longitud, FechaInicio, Fechafinal,BIPV)
-
-
-
-
 
 ####################################################################################
     # PASO 5. CALCULO DE PRODUCCION
@@ -344,21 +337,63 @@ def varitaion(denominacion):
                 return variacion[i]
         return 0
 
-
+'''
+    Función para obtener un diccionario con los cultivos seleccionados y para cada cultivo
+    su necesidad de riego anual, perfil y perfiel de riego horario
+'''
+def obtener_cultivos(regadios):
+    '''
+    cultivos={
+        "PATATA":{
+            "necesidad_riego_anual": 450,
+            "perfil_riego":[0,0,0,0,0.....] #12 meses
+            "perfil_riego_horario":[0,0,0,0,0.....] #24 horas
+        },
+        ....
+    }
+    '''
+    cultivos = {}
+    path_base = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(path_base, 'BaseDeDatos', 'cultivos_perfil_regadio.csv')
+    fichero_cultivos =  pd.read_csv(path, encoding='utf-8', sep=';')
+    for index, row in fichero_cultivos.iterrows():
+        for i in range (len(regadios)):
+            if row['Cultivo'] == regadios[i]['cultivo']:
+                necesidad_riego_anual = row['riego']
+                perfil_riego = [0,0,0, row['Abr.'], row['May.'], row['Jun.'], row['Jul.'], row['Ago.'], row['Sep.'], row['Oct.'],0 ,0]
+                perfil_riego_horario = [row['0'], row['1'], row['2'], row['3'], row['4'], row['5'], row['6'], row['7'], row['8'], row['9'],
+                                        row['10'], row['11'], row['12'], row['13'], row['14'], row['15'], row['16'], row['17'], row['18'],
+                                        row['19'], row['20'], row['21'], row['22'], row['23']]
+                cultivos[row['Cultivo']] ={
+                    'necesidad_riego_anual': necesidad_riego_anual,
+                    'perfil_riego': perfil_riego,
+                    'perfil_riego_horario': perfil_riego_horario
+                }
+                break
+    return cultivos
+'''
+    Funcion para calcular la producción energetica para una masa de agua
+'''
 def cal_Produccion(dataGIS, tafEnergy=None):
         t0=time.time()
 
-        '''dataGIS={'fechaInicio': '01/01/2025', 'fechaFin': '31/12/2025',
-                 'numPaneles': '200', 'orientacion': '0', 'inclinacion': '25',
-                 'panel': {'A_c': '0.662', 'BIPV': 'Y', 'ISC_Rear': '1.53', 'Ipmax': '10.5', 'Isc': '10.88', 
-                           'Long Side': '2.172', 'Manufacturer': 'LG Electronics Inc.', 'Model Number': 'Bi_LG425N2T-E6', 
-                           'NOCT': '42', 'N_p': '1', 'N_s': '144', 'PTC': '425',
-                           'Pmax': '425', 'Prear_max': '60', 'Short Side': '1.12', 
-                           'Tc_isc': '0.04', 'Tc_pmax': '-0.33', 'Tc_voc': '-0.26', 
-                           'Technology': 'Mono-c-Si', 'Voc': '48.8', 'Vpmax': '48'}, 
-                'longitud': -15.669878005190753, 'latitud': 28.048463391498103, 
-                'area': 1246.98}'''
-
+        '''dataGIS={'fechaInicio': '06/10/2026', 'fechaFin': '21/10/2026', 
+                    'numPaneles': '10', 'orientacion': '0', 'inclinacion': '23', 
+                    'panel': {'A_c': '0.662', 'BIPV': 'Y', 'ISC_Rear': '2.03', 'Ipmax': '9.6425', 'Isc': '10.15', 
+                            'Long Side': '2.024', 'Manufacturer': 'LG Electronics Inc.', 'Model Number': 'Bi_LG390N2T-A5', 
+                            'NOCT': '45', 'N_p': '1', 'N_s': '72', 'PTC': '390', 
+                            'Pmax': '390', 'Prear_max': '78', 'Short Side': '1.024', 
+                            'Tc_isc': '0.03', 'Tc_pmax': '-0.36', 'Tc_voc': '-0.27', 
+                            'Technology': 'Mono-c-Si', 'Voc': '49.2', 'Vpmax': '46.74'}, 
+                    'longitud': -4.757772515867913, 'latitud': 40.96683405002162, 'area': 12975.0675, 
+                    'modeloSeleccionado': 'Modelo_energetico', 'horaDelAnio': 189, 
+                    'regadiosSeleccionados': [{'area': 182500, 'cultivo': 'TRITICALE', 'diferencia_cota': -10, 'distancia': 1595.1873033541046, 'presion': 5}, 
+                                            {'area': 132300, 'cultivo': 'PATATA', 'diferencia_cota': -5, 'distancia': 944.5866110889918, 'presion': 8}, 
+                                            {'area': 43600, 'cultivo': 'CEBADA', 'diferencia_cota': 1, 'distancia': 615.7460631814483, 'presion': 5}, 
+                                            {'area': 73600, 'cultivo': 'PATATA', 'diferencia_cota': -13, 'distancia': 1050.0482727492818, 'presion': 6}]
+                    }'''
+        cultivos = obtener_cultivos(dataGIS["regadiosSeleccionados"])
+        print("Cultivos de agua: ",cultivos)
         #ModeloSolar='Modelo_Diodo_Simple' # 'Modelo_energetico' #Tiene que venir del GIS Podemos comparar a ver si aporta algo el Diodo simple con MPPT
         ModeloSolar = dataGIS['modeloSeleccionado']#'Modelo_energetico'
 
@@ -373,7 +408,7 @@ def cal_Produccion(dataGIS, tafEnergy=None):
         else:
             dataGIS['numPaneles'] = dataGIS['numPaneles']'''
 
-        resultsEmbalse= makeCalcs(dataGIS,ModeloSolar,BotonCalculo, tafEnergy)
+        resultsEmbalse= makeCalcs(dataGIS, ModeloSolar, BotonCalculo, tafEnergy)
         t1=time.time()
         resultsEmbalse["fechaInicio"]=dataGIS['fechaInicio']
         resultsEmbalse["fechaFin"]=dataGIS['fechaFin']
@@ -383,8 +418,6 @@ def cal_Produccion(dataGIS, tafEnergy=None):
 
 
 def makeCalcs_multicriterio(data, ModeloSolar, datoSolar):
-
-
     ###############################################################################
     #  PASO 1: Extraer todos los datos que vienen del gis en un diccioanrio
     ###############################################################################
@@ -477,7 +510,23 @@ def makeCalcs_multicriterio(data, ModeloSolar, datoSolar):
 
 
 
+'''
+    Función para calcular la producción de energía para el algoritmo multicriterio.
+'''
 def cal_Produccion_multicriterio(dataGIS, datoSolar):
+    '''Data Gis:  {'fechaInicio': '01/01/2025', 'fechaFin': '31/12/2025',
+                    'numPaneles': -1, 'orientacion': '0', 'inclinacion': '23',
+                    'panel': {'A_c': '0.662', 'BIPV': 'Y', 'ISC_Rear': '1.53',
+                            'Ipmax': '10.5', 'Isc': '10.88', 'Long Side': '2.172',
+                            'Manufacturer': 'LG Electronics Inc.', 'Model Number': 'Bi_LG425N2T-E6',
+                            'NOCT': '42', 'N_p': '1', 'N_s': '144', 'PTC': '425', 'Pmax': '425',
+                            'Prear_max': '60', 'Short Side': '1.12', 'Tc_isc': '0.04', 'Tc_pmax':
+                            '-0.33', 'Tc_voc': '-0.26', 'Technology': 'Mono-c-Si', 'Voc': '48.8', 'Vpmax': '48'},
+                     'area': np.float64(17791.846),
+                     'modeloSeleccionado': 'Modelo_energetico', 'horaDelAnio': 10,
+                     'longitud': -5.080377774716664, 'latitud': 41.05588080605435}
+            Dato Solar:   llamada a pvgis con los datos de radiación solar   (temp_air  relative_humidity  ghi  dni  dhi   IR(h)  wind_speed  wind_direction  pressure)
+    '''
     # ModeloSolar='Modelo_Diodo_Simple' # 'Modelo_energetico' #Tiene que venir del GIS Podemos comparar a ver si aporta algo el Diodo simple con MPPT
     ModeloSolar = dataGIS['modeloSeleccionado']  # 'Modelo_energetico'
     resultsEmbalse = makeCalcs_multicriterio(dataGIS, ModeloSolar, datoSolar)

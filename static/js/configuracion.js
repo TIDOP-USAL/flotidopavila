@@ -80,6 +80,23 @@ $(document).ready(function(){
             }
         }
     });
+    $("#dialogo-presion").dialog({
+        modal: true,
+        title: "Presion Regadio",
+        autoOpen: false,
+        width: 'auto',
+        position: {my: "center center", at: "center center", of: window},
+        buttons: {
+            Cerrar: function () {
+                for (let i = 0; i < featuresRegadiosDentroRadio.length; i++) {
+                    if (featuresRegadiosDentroRadio[i].properties.dn_pk === idRegadio) {
+                        featuresRegadiosDentroRadio[i].properties.presion = Number($("#presion-value").val());
+                    }
+                }
+                $(this).dialog("close");
+            }
+        }
+    });
 
 
     calendarTime = flatpickr("#dia-hora", {

@@ -34,7 +34,6 @@ def matrizX(criterios, omegaC, Signo, cuenca, paneles, datos_entsoe, ruta, sufij
 
     PathBase =os.path.dirname(os.path.abspath(__file__))
     Path = os.path.join(PathBase, 'BaseDeDatos', 'datosUnidos.csv')
-
     matrizX = []
     datos = pd.read_csv(Path, delimiter=';', index_col=False, encoding='latin-1')
     valueSign=[]

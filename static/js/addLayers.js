@@ -369,11 +369,11 @@ async function addLayerFill(nombre_source, nombre_capa, nombre_json, color, most
     });
 
     map.on('click', nombre_capa+'-fill',async (e) => {
-        let features = e.features[0];
-
+        let feature = e.features[0];
+        idEmbalse = feature.properties.ID;
         const circulo = await pintarCirculo(e.lngLat.lng, e.lngLat.lat, radioRegadio)
         await pintarRegadios(circulo);
-        mostrarDialogoRadio(features, e.lngLat.lng, e.lngLat.lat);
+        mostrarDialogoRadio(feature, e.lngLat.lng, e.lngLat.lat);
     });
     map.setLayoutProperty(nombre_capa+"-fill",'visibility', mostrar);
     map.setLayoutProperty(nombre_capa+"-borders",'visibility', mostrar);
@@ -397,12 +397,14 @@ async function pintarRegadios(circulo) {
             );
             if (intersectan) {
                 interseccion = true;
-                poligono.properties.seleccionado=true;
+                poligono.properties.seleccionado=false;
+                poligono.properties.presion=0;
                 features_regadio.push(poligono);
             }
         }
 
         if (interseccion) {
+            featuresRegadiosDentroRadio = features_regadio;
             if(!map.getSource('interseccion')) {
                 map.addSource('interseccion', {
                     type: 'geojson',
@@ -448,17 +450,23 @@ async function pintarRegadios(circulo) {
                 map.on('click', 'interseccion-fill',async (e) => {
                     let features = e.features[0];
                     features.properties.seleccionado = !features.properties.seleccionado;
-                    const dn_pk = features.properties.dn_pk;
-                    for (let i = 0; i < features_regadio.length; i++) {
-                        if (features_regadio[i].properties.dn_pk === dn_pk) {
-                            features_regadio[i].properties.seleccionado = features.properties.seleccionado;
+                    idRegadio = features.properties.dn_pk;
+                    for (let i = 0; i < featuresRegadiosDentroRadio.length; i++) {
+                        if (featuresRegadiosDentroRadio[i].properties.dn_pk === idRegadio) {
+                            featuresRegadiosDentroRadio[i].properties.seleccionado = features.properties.seleccionado;
+                            if (features.properties.seleccionado) {
+                                $("#presion-value").val(featuresRegadiosDentroRadio[i].properties.presion);
+                                $("#dialogo-presion").dialog("open");
+                            }
                             break;
                         }
                     }
-                    map.getSource('interseccion').setData(turf.featureCollection(features_regadio));
+
+
+                    map.getSource('interseccion').setData(turf.featureCollection(featuresRegadiosDentroRadio));
                 });
             }else{
-                map.getSource('interseccion').setData(turf.featureCollection(features_regadio));
+                map.getSource('interseccion').setData(turf.featureCollection(featuresRegadiosDentroRadio));
             }
         }else
             console.log("No hay interseccion");
@@ -551,7 +559,7 @@ function crearCirculo(lng, lat, radioKm, numPuntos = 64) {
     };
 }
 
-function mostrarDialogoRadio(features, lng, lat) {
+function mostrarDialogoRadio(feature, lng, lat) {
     let html = '<p>Radio de regadio: <input type="text" id="radioRegadio" value="' +radioRegadio+'" size="3"> km</p>';
     html += '<div class="boton-calcular-embalses"><button id="btnActualizarRadio">Actualizar Radio</button></div>';
     html += '<div class="boton-calcular-embalses"><button id="btnDialogoEmbalses">Calcular</button></div>';
@@ -563,19 +571,19 @@ function mostrarDialogoRadio(features, lng, lat) {
         await pintarRegadios(circulo);
     });
     $(document).off("click", "#btnDialogoEmbalses").on("click", "#btnDialogoEmbalses", function () {
-        mostrarDialogoEmbalse(features, lng, lat);
+        mostrarDialogoEmbalse(feature, lng, lat);
     });
 }
-function mostrarDialogoEmbalse(features, lng, lat) {
+function mostrarDialogoEmbalse(feature, lng, lat) {
     let nombre = ''
-        if (features.properties.NOMBRE != null)
-           nombre = features.properties.NOMBRE;
+        if (feature.properties.NOMBRE != null)
+           nombre = feature.properties.NOMBRE;
         else
             nombre = '-';
-        nombre += ' (' + features.properties.cuenca + ')';
-        nombre += ' (' + features.properties.Tipo + ')';
+        nombre += ' (' + feature.properties.cuenca + ')';
+        nombre += ' (' + feature.properties.Tipo + ')';
         $(".nombre").html(nombre);
-        const area = features.properties.area;
+        const area = feature.properties.area;
         if (area != null)
             $(".area-embalse").html(area);
         let description = '<div class="boton-calcular">' +

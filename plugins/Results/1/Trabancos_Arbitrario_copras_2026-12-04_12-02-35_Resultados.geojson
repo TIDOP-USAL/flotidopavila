@@ -1,0 +1,1157 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.124852624,
+                    41.03595674
+                ]
+            },
+            "properties": {
+                "id": "52",
+                "orden": 0,
+                "value": 0.03898478611417959,
+                "ranking": 24
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.124744093,
+                    41.03476199
+                ]
+            },
+            "properties": {
+                "id": "1138",
+                "orden": 1,
+                "value": 0.026530965913506368,
+                "ranking": 71
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.080377775,
+                    41.05588081
+                ]
+            },
+            "properties": {
+                "id": "1",
+                "orden": 1,
+                "value": 0.02514431341966692,
+                "ranking": 0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.074752425,
+                    41.03161558
+                ]
+            },
+            "properties": {
+                "id": "53",
+                "orden": 1,
+                "value": 0.021568786250163785,
+                "ranking": 25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.069824648,
+                    41.00570281
+                ]
+            },
+            "properties": {
+                "id": "38",
+                "orden": 1,
+                "value": 0.017500967482484385,
+                "ranking": 12
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.078140495,
+                    41.08708515
+                ]
+            },
+            "properties": {
+                "id": "22",
+                "orden": 1,
+                "value": 0.016870215371375577,
+                "ranking": 10
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.077484179,
+                    41.04974139
+                ]
+            },
+            "properties": {
+                "id": "70",
+                "orden": 1,
+                "value": 0.016621689208743098,
+                "ranking": 38
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.060898971,
+                    41.05378769
+                ]
+            },
+            "properties": {
+                "id": "72",
+                "orden": 1,
+                "value": 0.016258595092159944,
+                "ranking": 40
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.080946988,
+                    41.07309727
+                ]
+            },
+            "properties": {
+                "id": "13",
+                "orden": 1,
+                "value": 0.015996444896934914,
+                "ranking": 6
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.057040409,
+                    41.03891887
+                ]
+            },
+            "properties": {
+                "id": "63",
+                "orden": 1,
+                "value": 0.015695386206583846,
+                "ranking": 32
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.049555229,
+                    41.04351914
+                ]
+            },
+            "properties": {
+                "id": "67",
+                "orden": 1,
+                "value": 0.014959607014425167,
+                "ranking": 36
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.116291306,
+                    40.9406613
+                ]
+            },
+            "properties": {
+                "id": "207",
+                "orden": 1,
+                "value": 0.014833910157766212,
+                "ranking": 55
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.048151677,
+                    41.0184459
+                ]
+            },
+            "properties": {
+                "id": "46",
+                "orden": 1,
+                "value": 0.014784104464528984,
+                "ranking": 19
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.090871012,
+                    41.08635653
+                ]
+            },
+            "properties": {
+                "id": "21",
+                "orden": 1,
+                "value": 0.014771358803979406,
+                "ranking": 9
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.085095057,
+                    41.07553944
+                ]
+            },
+            "properties": {
+                "id": "14",
+                "orden": 1,
+                "value": 0.014737762277378472,
+                "ranking": 7
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.085789428,
+                    40.9278454
+                ]
+            },
+            "properties": {
+                "id": "215",
+                "orden": 1,
+                "value": 0.01457676309773363,
+                "ranking": 63
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.063453247,
+                    41.04980392
+                ]
+            },
+            "properties": {
+                "id": "71",
+                "orden": 1,
+                "value": 0.014270077389329991,
+                "ranking": 39
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.107967002,
+                    41.05996008
+                ]
+            },
+            "properties": {
+                "id": "4",
+                "orden": 1,
+                "value": 0.014230386037286907,
+                "ranking": 2
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.065447543,
+                    41.0167373
+                ]
+            },
+            "properties": {
+                "id": "45",
+                "orden": 1,
+                "value": 0.014082794785868458,
+                "ranking": 18
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.104697213,
+                    41.0661182
+                ]
+            },
+            "properties": {
+                "id": "12",
+                "orden": 2,
+                "value": 0.014081065961076325,
+                "ranking": 5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.065913733,
+                    41.03899607
+                ]
+            },
+            "properties": {
+                "id": "64",
+                "orden": 2,
+                "value": 0.014032109447595198,
+                "ranking": 33
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.068820756,
+                    41.06509447
+                ]
+            },
+            "properties": {
+                "id": "9",
+                "orden": 2,
+                "value": 0.01398779511122915,
+                "ranking": 3
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.066952443,
+                    40.89067077
+                ]
+            },
+            "properties": {
+                "id": "153",
+                "orden": 2,
+                "value": 0.013850423883404349,
+                "ranking": 42
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.097210833,
+                    41.03441288
+                ]
+            },
+            "properties": {
+                "id": "57",
+                "orden": 2,
+                "value": 0.013618124945875228,
+                "ranking": 28
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.066402759,
+                    40.89063868
+                ]
+            },
+            "properties": {
+                "id": "154",
+                "orden": 2,
+                "value": 0.013613589187480431,
+                "ranking": 43
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.044277089,
+                    41.02523559
+                ]
+            },
+            "properties": {
+                "id": "50",
+                "orden": 2,
+                "value": 0.013612999324219194,
+                "ranking": 22
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.06009692,
+                    41.01279071
+                ]
+            },
+            "properties": {
+                "id": "40",
+                "orden": 2,
+                "value": 0.013520540488098044,
+                "ranking": 14
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.100930111,
+                    41.03408742
+                ]
+            },
+            "properties": {
+                "id": "55",
+                "orden": 2,
+                "value": 0.013500454765290253,
+                "ranking": 27
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.095146675,
+                    41.03713463
+                ]
+            },
+            "properties": {
+                "id": "58",
+                "orden": 2,
+                "value": 0.013496603511932385,
+                "ranking": 29
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.059252583,
+                    40.90586761
+                ]
+            },
+            "properties": {
+                "id": "156",
+                "orden": 2,
+                "value": 0.013479670916332016,
+                "ranking": 45
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.064172292,
+                    41.0429774
+                ]
+            },
+            "properties": {
+                "id": "66",
+                "orden": 2,
+                "value": 0.013402944297647879,
+                "ranking": 35
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.114180648,
+                    40.88853918
+                ]
+            },
+            "properties": {
+                "id": "206",
+                "orden": 2,
+                "value": 0.01328292084795492,
+                "ranking": 54
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.061221331,
+                    41.03959488
+                ]
+            },
+            "properties": {
+                "id": "65",
+                "orden": 2,
+                "value": 0.013252857006453667,
+                "ranking": 34
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.10585936,
+                    40.92325941
+                ]
+            },
+            "properties": {
+                "id": "210",
+                "orden": 2,
+                "value": 0.013209391439783804,
+                "ranking": 58
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.038270909,
+                    41.04312137
+                ]
+            },
+            "properties": {
+                "id": "68",
+                "orden": 2,
+                "value": 0.013110913147601069,
+                "ranking": 37
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.055109564,
+                    41.01400798
+                ]
+            },
+            "properties": {
+                "id": "42",
+                "orden": 2,
+                "value": 0.01310294443254286,
+                "ranking": 16
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.101411166,
+                    41.03102504
+                ]
+            },
+            "properties": {
+                "id": "54",
+                "orden": 2,
+                "value": 0.013070601808142613,
+                "ranking": 26
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.115527481,
+                    40.89373284
+                ]
+            },
+            "properties": {
+                "id": "205",
+                "orden": 3,
+                "value": 0.013019657764469963,
+                "ranking": 53
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.05390612,
+                    40.86594903
+                ]
+            },
+            "properties": {
+                "id": "157",
+                "orden": 3,
+                "value": 0.01298723714713143,
+                "ranking": 46
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.093358301,
+                    41.02818789
+                ]
+            },
+            "properties": {
+                "id": "51",
+                "orden": 3,
+                "value": 0.012969443341463426,
+                "ranking": 23
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.098597096,
+                    40.87851296
+                ]
+            },
+            "properties": {
+                "id": "211",
+                "orden": 3,
+                "value": 0.012883395997923638,
+                "ranking": 59
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.048273739,
+                    41.02149803
+                ]
+            },
+            "properties": {
+                "id": "47",
+                "orden": 3,
+                "value": 0.01281712539047013,
+                "ranking": 20
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.125209893,
+                    41.06589338
+                ]
+            },
+            "properties": {
+                "id": "11",
+                "orden": 3,
+                "value": 0.012803672669699407,
+                "ranking": 4
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.059113694,
+                    41.02336346
+                ]
+            },
+            "properties": {
+                "id": "49",
+                "orden": 3,
+                "value": 0.012786515672821203,
+                "ranking": 21
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.122044418,
+                    41.05598881
+                ]
+            },
+            "properties": {
+                "id": "2",
+                "orden": 3,
+                "value": 0.01271198660425266,
+                "ranking": 1
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.060400965,
+                    41.01070711
+                ]
+            },
+            "properties": {
+                "id": "39",
+                "orden": 3,
+                "value": 0.012671121857084133,
+                "ranking": 13
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.084659883,
+                    40.85251773
+                ]
+            },
+            "properties": {
+                "id": "214",
+                "orden": 3,
+                "value": 0.012622421410156254,
+                "ranking": 62
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.124016872,
+                    40.87513618
+                ]
+            },
+            "properties": {
+                "id": "202",
+                "orden": 3,
+                "value": 0.012619459719631857,
+                "ranking": 51
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.078237554,
+                    40.91551936
+                ]
+            },
+            "properties": {
+                "id": "152",
+                "orden": 3,
+                "value": 0.012597244486195421,
+                "ranking": 41
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.090203438,
+                    40.86687025
+                ]
+            },
+            "properties": {
+                "id": "212",
+                "orden": 3,
+                "value": 0.012545875942723779,
+                "ranking": 60
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.067170182,
+                    41.01311857
+                ]
+            },
+            "properties": {
+                "id": "41",
+                "orden": 3,
+                "value": 0.012543911000351182,
+                "ranking": 15
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.092331811,
+                    40.9478356
+                ]
+            },
+            "properties": {
+                "id": "213",
+                "orden": 3,
+                "value": 0.012460191079969134,
+                "ranking": 61
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.111722544,
+                    40.87780099
+                ]
+            },
+            "properties": {
+                "id": "209",
+                "orden": 3,
+                "value": 0.012437680703739375,
+                "ranking": 57
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.056942829,
+                    40.86077317
+                ]
+            },
+            "properties": {
+                "id": "155",
+                "orden": 3,
+                "value": 0.012382487025242632,
+                "ranking": 44
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.083576621,
+                    41.01463893
+                ]
+            },
+            "properties": {
+                "id": "44",
+                "orden": 3,
+                "value": 0.012309813321682132,
+                "ranking": 17
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.117793982,
+                    40.85653923
+                ]
+            },
+            "properties": {
+                "id": "204",
+                "orden": 4,
+                "value": 0.012309702587361434,
+                "ranking": 52
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.147103971,
+                    40.86160376
+                ]
+            },
+            "properties": {
+                "id": "199",
+                "orden": 4,
+                "value": 0.012295354446568487,
+                "ranking": 49
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.115269611,
+                    41.03750378
+                ]
+            },
+            "properties": {
+                "id": "59",
+                "orden": 4,
+                "value": 0.012042507834925525,
+                "ranking": 30
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.11557379,
+                    41.03829318
+                ]
+            },
+            "properties": {
+                "id": "62",
+                "orden": 4,
+                "value": 0.011978654528905994,
+                "ranking": 31
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.110146733,
+                    40.85332921
+                ]
+            },
+            "properties": {
+                "id": "208",
+                "orden": 4,
+                "value": 0.01184991315484037,
+                "ranking": 56
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.13285288,
+                    40.86119166
+                ]
+            },
+            "properties": {
+                "id": "201",
+                "orden": 4,
+                "value": 0.01168639466440272,
+                "ranking": 50
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.04356484,
+                    40.84583136
+                ]
+            },
+            "properties": {
+                "id": "158",
+                "orden": 4,
+                "value": 0.01159381302554939,
+                "ranking": 47
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.030697186,
+                    40.84795739
+                ]
+            },
+            "properties": {
+                "id": "163",
+                "orden": 4,
+                "value": 0.011381147349108636,
+                "ranking": 48
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.13935612,
+                    41.08147577
+                ]
+            },
+            "properties": {
+                "id": "16",
+                "orden": 4,
+                "value": 0.011115146095574978,
+                "ranking": 8
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.030821411,
+                    40.84159178
+                ]
+            },
+            "properties": {
+                "id": "288",
+                "orden": 4,
+                "value": 0.011004594294116524,
+                "ranking": 68
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.097049425,
+                    40.96694055
+                ]
+            },
+            "properties": {
+                "id": "35",
+                "orden": 4,
+                "value": 0.010632673870462676,
+                "ranking": 11
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.029808357,
+                    40.84099077
+                ]
+            },
+            "properties": {
+                "id": "289",
+                "orden": 4,
+                "value": 0.010431446934009277,
+                "ranking": 69
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.050663805,
+                    40.80846142
+                ]
+            },
+            "properties": {
+                "id": "284",
+                "orden": 4,
+                "value": 0.01002725419310525,
+                "ranking": 64
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.036979316,
+                    40.83553032
+                ]
+            },
+            "properties": {
+                "id": "285",
+                "orden": 4,
+                "value": 0.009863723475215507,
+                "ranking": 65
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.035947528,
+                    40.83530783
+                ]
+            },
+            "properties": {
+                "id": "286",
+                "orden": 4,
+                "value": 0.009619487677640337,
+                "ranking": 66
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.035208432,
+                    40.83498196
+                ]
+            },
+            "properties": {
+                "id": "287",
+                "orden": 4,
+                "value": 0.00960021122624129,
+                "ranking": 67
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -5.149069734,
+                    41.05631328
+                ]
+            },
+            "properties": {
+                "id": "1137",
+                "orden": 4,
+                "value": 0.00875386900020879,
+                "ranking": 70
+            }
+        }
+    ]
+}

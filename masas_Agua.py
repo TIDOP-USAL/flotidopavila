@@ -1,16 +1,21 @@
 import csv
+import json
 import os
 import uuid
 import decimal
 
 import numpy as np
+import requests
 
 from flask import request, jsonify, Blueprint, render_template
 from flask_login import login_required, current_user
 from datetime import datetime
 
+from shapely.geometry import shape
+
 from plugins.calculos import calsEmbalses
-from plugins.produccion import cal_Produccion
+#from plugins.produccion import cal_Produccion
+from plugins.FPV_EmbalseAislado.Calculo_Regadio import cal_Produccion_Regadio
 from admin.modelAnalisis import Analisis
 from extensions import db
 masas_agua_bp = Blueprint('masas_agua', __name__)
@@ -26,6 +31,7 @@ def home():
         cuenca = request.args.get('cuenca')
         metodo = request.args.get('metodo')
         return render_template('home.html', resultado={'url': url, 'cuenca': cuenca, 'metodo': metodo})
+
 '''
 Ruta para realizar el metodo multicriterio de los embalses, se recibe un json con los datos necesarios para realizar el calculo, 
 se llama a la funcion calsEmbalses y se devuelve un geojson con los resultados
@@ -103,22 +109,22 @@ produccion_cache = {}
 se llama a la funcion cal_Produccion y se devuelve un id unico para luego obtener los resultados en la vista'''
 @masas_agua_bp.route('/calcular_produccion', methods=["POST"])
 def calcularProduccion():
-    try:
-        datos = request.json
-        #print(datos)
-        produccion = cal_Produccion(datos)
-        # Generar un ID único
-        resultado_id = str(uuid.uuid4())
-        # Guardar en cache
-        produccion_cache[resultado_id] = produccion
-        # Devolver solo el ID
-        return {
-            "resultado_id": resultado_id
-        },200
-    except Exception as e:
+    #try:
+    datos = request.json
+    print(datos)
+    produccion, demanda = cal_Produccion_Regadio(datos)
+    # Generar un ID único
+    resultado_id = str(uuid.uuid4())
+    # Guardar en cache
+    produccion_cache[resultado_id] = {"produccion":produccion, "demanda":demanda}
+    # Devolver solo el ID
+    return {
+        "resultado_id": resultado_id
+    },200
+    '''except Exception as e:
         print("Ocurrió un error inesperado:", str(e))
         # Captura cualquier otro error inesperado (como errores de encoding o delimitadores)
-        return {"info": str(e)},500
+        return {"info": str(e)},500'''
 
 '''Ruta para mostrar la vista de calcular produccion, se renderiza la plantilla vista_produccion.html
 Cuando se usan muchos datos es mejor hacerlo de esta forma, en lugar de renderizar y pasar los datos directamente a la plantilla, 
@@ -152,3 +158,71 @@ def to_serializable(obj):
     elif isinstance(obj, decimal.Decimal):
         return float(obj)
     return obj
+
+
+'''Funcion para calcular las distancias y las diferencias de alturas de los embalses y los cultivos'''
+@masas_agua_bp.route('/calcular_distancias', methods=["POST"])
+def calcular_distancias():
+    from pyproj import Geod
+
+    geod = Geod(ellps="WGS84")
+
+    datos = request.json
+    #print(datos)
+    cultivos = datos["cultivos"]
+    regadio = datos ["regadio"]
+    #Busco el embalse de regadio
+    with open("./static/datos/puntos_centro.geojson", 'r', encoding="utf-8") as f:
+        datosFichero = json.load(f)
+        for feature in datosFichero["features"]:
+            if feature["properties"]["ID"] == regadio:
+                geometria = shape(feature["geometry"])
+                centro = geometria.centroid
+                datos_regadio = [centro.x, centro.y]
+                break
+    longitudes = []
+    latitudes = []
+    longitudes.append(datos_regadio[0])
+    latitudes.append(datos_regadio[1])
+
+    #Busco todos los cultivos seleccionados y calculo la distancia
+    regadiosSeleccionados = []
+    for cultivo in cultivos:
+        if cultivo["properties"]["seleccionado"] == True:
+
+            # Geometría del cultivo
+            geometria_cultivo = shape(cultivo["geometry"])
+            centro_cultivo = geometria_cultivo.centroid
+            longitudes.append(centro_cultivo.x)
+            latitudes.append(centro_cultivo.y)
+
+            # Distancia entre embalse y cultivo
+            _, _, distancia = geod.inv(datos_regadio[0], datos_regadio[1], centro_cultivo.x, centro_cultivo.y)
+            propiedades = {}
+            propiedades["cultivo"] = cultivo["properties"]["cultivo"]
+            propiedades["area"] = cultivo["properties"]["parc_supcult"]
+            propiedades["presion"] = cultivo["properties"]["presion"]
+            propiedades["distancia"] = distancia
+
+            regadiosSeleccionados.append(propiedades)
+
+    #Calculo la diferencia de altura entre el embalse y los cultivos seleccionados usando la API de Open-Meteo
+    respuesta = requests.get(
+        "https://api.open-meteo.com/v1/elevation",
+        params={
+            "latitude": ",".join(map(str, latitudes)),
+            "longitude": ",".join(map(str, longitudes))
+        }
+    )
+
+    elevaciones = respuesta.json()["elevation"]
+
+
+    #Agrego la diferencia de altura a los datos
+    cota_regadio = elevaciones[0]
+    for i in range(1, len(elevaciones)):
+        cota_cultivo = elevaciones[i]
+        diferencia = cota_cultivo - cota_regadio
+        regadiosSeleccionados[i-1]["diferencia_cota"] = diferencia
+
+    return jsonify(regadiosSeleccionados)

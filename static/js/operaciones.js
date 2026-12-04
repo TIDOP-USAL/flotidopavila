@@ -656,6 +656,15 @@ async function calcularProduccionMasaDeAgua(longitud, latitud, area) {
         $("#mensaje-embalse-produccion").css({"display": "block"});
         return;
     }
+    let regadiosSeleccionadosFetch =await fetch('/calcular_distancias', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({cultivos: featuresRegadiosDentroRadio, regadio: idEmbalse})
+    })
+    const regadiosSeleccionados = await regadiosSeleccionadosFetch.json();
+
     const datos={
         fechaInicio: fechaInicio,
         fechaFin: fechaFin,
@@ -667,7 +676,8 @@ async function calcularProduccionMasaDeAgua(longitud, latitud, area) {
         latitud: latitud,
         area: area*ocupacion/100,
         modeloSeleccionado: modeloSeleccionado,
-        horaDelAnio: horaDelAnio
+        horaDelAnio: horaDelAnio,
+        regadiosSeleccionados: regadiosSeleccionados
     }
     $(".loader").css({"display":"block"});
 
