@@ -214,7 +214,9 @@ def calcular_distancias():
             "longitude": ",".join(map(str, longitudes))
         }
     )
-
+    print("Código HTTP:", respuesta.status_code)
+    print("URL:", respuesta.url)
+    print("Respuesta:", respuesta.text[:2000])
     elevaciones = respuesta.json()["elevation"]
 
 
