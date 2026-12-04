@@ -207,7 +207,7 @@ def calcular_distancias():
             regadiosSeleccionados.append(propiedades)
 
     #Calculo la diferencia de altura entre el embalse y los cultivos seleccionados usando la API de Open-Meteo
-    respuesta = requests.get(
+    '''respuesta = requests.get(
         "https://api.open-meteo.com/v1/elevation",
         params={
             "latitude": ",".join(map(str, latitudes)),
@@ -217,7 +217,35 @@ def calcular_distancias():
     print("Código HTTP:", respuesta.status_code)
     print("URL:", respuesta.url)
     print("Respuesta:", respuesta.text[:2000])
-    elevaciones = respuesta.json()["elevation"]
+    elevaciones = respuesta.json()["elevation"]'''
+    # Formato: latitud,longitud|latitud,longitud
+    ubicaciones = "|".join(
+        f"{lat},{lon}" for lat, lon in zip(latitudes, longitudes)
+    )
+
+    respuesta = requests.get(
+        "https://api.opentopodata.org/v1/eudem25m",
+        params={
+            "locations": ubicaciones,
+            "interpolation": "bilinear"
+        },
+        timeout=30
+    )
+
+    respuesta.raise_for_status()
+
+    datos_elevacion = respuesta.json()
+
+    if datos_elevacion["status"] != "OK":
+        raise Exception(f"Error OpenTopoData: {datos_elevacion}")
+
+    elevaciones = [
+        resultado["elevation"]
+        for resultado in datos_elevacion["results"]
+    ]
+
+    if any(e is None for e in elevaciones):
+        raise Exception("No se han podido obtener todas las elevaciones.")
 
 
     #Agrego la diferencia de altura a los datos
