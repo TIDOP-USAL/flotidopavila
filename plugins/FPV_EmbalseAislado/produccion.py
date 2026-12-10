@@ -662,7 +662,7 @@ def cargar_tarifa_entsoe(FechaInicio, Fechafinal, country_code):
 
 
 
-def varitaionCoord(coordX, coordY):
+'''def varitaionCoord(coordX, coordY):
 
         with open('static/datos/provincias.geojson', 'r') as archivo_json:
             # Carga el contenido del archivo JSON en una estructura de datos de Python
@@ -679,7 +679,7 @@ def varitaionCoord(coordX, coordY):
             if geometry.contains(punto_embalse):
                 if geometry.contains(punto_embalse):
                     return feature["properties"]["Variacion"]
-        return -10
+        return -10'''
 
 def varitaion(denominacion):
 
