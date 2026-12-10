@@ -42,7 +42,7 @@ def matrizX(criterios, omegaC, Signo, cuenca, paneles, datos_entsoe, ruta, sufij
     if cuenca != 'Todas':
         datos = datos.loc[datos['Cuenca'] == cuenca]
     #print("***********datos***********", datos)
-    if criterios[0] == 'Si' or criterios[1] == 'Si' or criterios[2] == 'Si':
+    if criterios[0] == 'Si' or criterios[3] == 'Si' or criterios[5] == 'Si':
         LCOE,Emisiones,CF, Energia = calcularLCOEyEmisionesyCF(paneles, datos.index, datos_entsoe)
         datos["Energia"] = Energia
     if criterios[0] == 'Si':
